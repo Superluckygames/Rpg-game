@@ -1,4 +1,3 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>흑월의 계약자</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Hahmlet:wght@400;600;800;900&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
@@ -479,6 +478,8 @@ h2{font-size:clamp(22px,4.5vw,32px);font-weight:900;text-align:center}
 .ux i:nth-child(2){transform:rotate(19deg);animation-delay:.07s}
 .ux i:nth-child(3){transform:rotate(-4deg);animation-delay:.14s;height:3px}
 @keyframes uxs{0%{clip-path:inset(0 100% 0 0);opacity:1}30%{clip-path:inset(0 0 0 0);opacity:1}100%{clip-path:inset(0 0 0 0);opacity:0;height:1px}}
+
+.chapter-h{font-family:var(--f-title);letter-spacing:.18em;font-size:12px;color:var(--gold);padding:6px 2px 0;opacity:.9}.chapter-h b{letter-spacing:.3em}
 </style>
 <div id="app">
   <canvas id="bg" aria-hidden="true"></canvas>
@@ -537,6 +538,7 @@ let S = null;
 let settings = { sound: true, speed: 1, auto: false, mode: '2d' };
 function persist() {
   if (!S) return;
+  if (!Number.isFinite(S.gold)) S.gold = 20000; // NaN 방지
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* 저장 불가 환경 */ }
 }
 function loadSave() {
@@ -859,6 +861,25 @@ const ENEMIES = {
   chaoswisp: E('혼돈의 불꽃', 7, { kind: 'wisp', body: '#3a0a4a', acc: '#ff8aff' }, 1100, 142, 38, 100, 780, 280, [A('혼돈탄', 1), D('혼돈 점화', 'burn', .8), V('존재 흡수', .9), H('대폭발', 2.5)]),
   riftknight: E('균열 기사', 7, { kind: 'humanoid', cloak: '#1a0838', armor: '#4a1a7a', acc: '#ff4aa8', head: 'horns', weapon: 'greatsword' }, 1350, 140, 50, 125, 820, 290, [A('차원검', 1), G(), M('시공 난무', .5, 3), H('균열 참격', 2.5)]),
   chaosdragon: E('혼돈룡 카오스', 7, { kind: 'dragon', body: '#3a0a5a', acc: '#ff5ad2', boss: 1, scale: 1.35 }, 4500, 150, 54, 260, 1500, 1500, [A('혼돈의 발톱', 1.05), M('꼬리 난타', .5, 3), D('종말의 포효', 'burn', .9), V('차원 포식', 1), G('균열 비늘'), H('카오스 브레스', 2.6, 3)]),
+  drownedcap: E('침몰선의 선원', 8, { kind: 'humanoid', cloak: '#2a0a26', armor: '#5a1a40', acc: '#ff8aa8', head: 'hat', weapon: 'sword' }, 1500, 156, 56, 120, 900, 320, [A('녹슨 사브르', 1), G(), M('연속 베기', .5, 3), H('닻 내려찍기', 2.5)]),
+  krakenspawn: E('심해 촉수', 8, { kind: 'beast', body: '#3a0f2e', acc: '#ff5a8a' }, 1400, 160, 50, 110, 900, 320, [A('휘감기', 1), D('심해 독', 'poison', .8), V('피 빨기', .9), H('조임', 2.5)]),
+  bloodwisp: E('핏빛 인광', 8, { kind: 'wisp', body: '#4a0a28', acc: '#ff7aa0' }, 1300, 164, 46, 105, 900, 320, [A('인광탄', 1), D('저주', 'weak', .8), V('생기 흡수', .9), H('해일', 2.6)]),
+  leviathan: E('피바다의 군주 리바이어던', 8, { kind: 'dragon', body: '#5a0a2e', acc: '#ff6a9a', boss: 1, scale: 1.4 }, 5200, 172, 60, 280, 1900, 1800, [A('이빨 물기', 1.05), M('꼬리 휘두르기', .5, 3), D('피의 파도', 'burn', .9), V('포식', 1), G('심해 비늘'), H('대해일', 2.7, 3)]),
+
+  lavagolem: E('용암 거인', 9, { kind: 'golem', body: '#5a1a08', acc: '#ffb040' }, 1900, 172, 66, 140, 1050, 360, [A('용암 주먹', 1), G('식은 껍질'), D('화상 접촉', 'burn', .8), H('분화', 2.6, 3)]),
+  magmahound: E('화염 사냥개', 9, { kind: 'beast', body: '#3a0c04', acc: '#ff7a20' }, 1600, 178, 52, 120, 1050, 360, [A('불꽃 송곳니', 1), M('연속 물기', .5, 3), D('불씨', 'burn', .8), H('화염 돌진', 2.5)]),
+  ashpriest: E('재의 사제', 9, { kind: 'humanoid', cloak: '#2a0c06', armor: '#6a2a10', acc: '#ffd060', head: 'hood', weapon: 'staff' }, 1500, 180, 48, 115, 1080, 365, [A('불의 탄환', 1), D('재의 저주', 'weak', .8), V('열기 흡수', .9), H('화산 소환', 2.6)]),
+  ifrit: E('화염의 대공 이프리트', 9, { kind: 'humanoid', cloak: '#4a0a02', armor: '#8a2a08', acc: '#ffcc40', head: 'horns', weapon: 'greatsword', wings: 2, boss: 1, scale: 1.4 }, 6200, 190, 64, 290, 2100, 2000, [A('염검', 1.05), M('불꽃 난무', .5, 3), D('작열', 'burn', .9), G('불의 장막'), V('열기 포식', 1), H('종말의 화염', 2.7, 3)]),
+
+  clockwork: E('태엽 병사', 10, { kind: 'golem', body: '#4a4458', acc: '#ffe9a8' }, 2100, 192, 72, 150, 1200, 400, [A('톱니 타격', 1), G('강철 방패'), M('연속 타격', .45, 3), H('과부하', 2.6)]),
+  chronoeye: E('시간의 눈', 10, { kind: 'eye', body: '#2a2a48', acc: '#ffd870' }, 1700, 198, 54, 125, 1200, 400, [A('시선', 1), D('감속', 'weak', .8), V('시간 흡수', .9), H('정지의 광선', 2.7)]),
+  gearknight: E('시계탑의 기사', 10, { kind: 'humanoid', cloak: '#1a1822', armor: '#6a6078', acc: '#ffe08a', head: 'helm', weapon: 'greatsword' }, 2000, 196, 66, 140, 1250, 410, [A('시침 참격', 1), G(), M('분침 연격', .5, 3), H('초침 처형', 2.7)]),
+  chronos: E('시간의 군주 크로노스', 10, { kind: 'humanoid', cloak: '#2a2638', armor: '#8a7a5a', acc: '#fff0b0', head: 'crown', weapon: 'scythe', wings: 3, boss: 1, scale: 1.45 }, 7200, 208, 70, 300, 2400, 2300, [A('시간의 낫', 1.05), M('시간 가속 연격', .5, 4), D('시간 정지', 'weak', .9), V('수명 흡수', 1), G('역행의 방벽'), H('종말의 종소리', 2.8, 3)]),
+
+  starwisp: E('떨어진 별조각', 11, { kind: 'wisp', body: '#14104a', acc: '#aaf0ff' }, 2300, 214, 58, 130, 1400, 440, [A('별빛 탄', 1), D('성화', 'burn', .8), V('빛 흡수', .9), H('유성', 2.7)]),
+  voidwhale: E('허공의 고래', 11, { kind: 'beast', body: '#0a0a3a', acc: '#8ab4ff' }, 2600, 218, 64, 150, 1450, 450, [A('거대한 돌진', 1), M('꼬리 연타', .5, 3), D('울음', 'weak', .8), H('심우주 삼킴', 2.7)]),
+  constellation: E('별자리 수호자', 11, { kind: 'humanoid', cloak: '#10103a', armor: '#3a3a8a', acc: '#cfe8ff', head: 'halo', weapon: 'bow', wings: 1 }, 2300, 222, 62, 140, 1500, 455, [A('별화살', 1), M('성좌 사격', .45, 4), G('성운 방벽'), H('별똥비', 2.8)]),
+  omega: E('종말의 별 오메가', 11, { kind: 'humanoid', cloak: '#06062a', armor: '#2a2a7a', acc: '#aaf0ff', head: 'crown', weapon: 'greatsword', wings: 3, boss: 1, scale: 1.55 }, 9000, 230, 76, 320, 3200, 3200, [A('별의 검', 1.05), M('유성 난무', .5, 4), D('은하의 저주', 'burn', .9), V('별 포식', 1), G('성운의 장막'), H('초신성', 2.9, 3)]),
 };
 
 const REGIONS = [
@@ -870,6 +891,10 @@ const REGIONS = [
   { name: '독안개 늪', rec: 16, key: 'swamp', desc: '검은 달의 독이 스민 늪. 안개 속에서 머리가 여럿 달린 무언가가 당신의 냄새를 맡는다.', stages: ['bogwitch', 'mirewolf', 'rotwood', 'bogwitch*'], boss: 'swampqueen', title: '독안개를 걷은 자' },
   { name: '천공 신전', rec: 19, key: 'sky', desc: '구름 위에 떠 있는 신들의 신전. 타락한 천사들이 아직도 오지 않을 신을 기다린다.', stages: ['seraph', 'stormeye', 'cloudgolem', 'seraph*'], boss: 'archangel', title: '하늘을 꺾은 자' },
   { name: '혼돈의 균열', rec: 22, key: 'rift', desc: '세계가 찢어진 자리. 모든 계약의 근원, 이름도 형체도 없는 혼돈이 당신의 진명을 삼키려 한다.', stages: ['voidbeast', 'chaoswisp', 'riftknight', 'voidbeast*'], boss: 'chaosdragon', title: '혼돈의 지배자' },
+  { name: '핏빛 침몰항', rec: 25, key: 'ocean', desc: '제2장. 균열이 닫힌 뒤 바다가 붉게 물들었다. 가라앉은 항구에서 아직도 출항의 종이 울린다.', stages: ['drownedcap', 'krakenspawn', 'bloodwisp', 'drownedcap*'], boss: 'leviathan', title: '피바다의 정복자' },
+  { name: '용암 심장부', rec: 28, key: 'magma', desc: '대지의 심장이 깨어났다. 녹아내린 강 끝에서 불의 대공이 새로운 계약자를 시험한다.', stages: ['lavagolem', 'magmahound', 'ashpriest', 'lavagolem*'], boss: 'ifrit', title: '불꽃을 길들인 자' },
+  { name: '멈춘 시계탑', rec: 31, key: 'clock', desc: '모든 시간이 멈춘 거대한 탑. 되감기지 않는 종소리가 당신의 남은 수명을 세고 있다.', stages: ['clockwork', 'chronoeye', 'gearknight', 'clockwork*'], boss: 'chronos', title: '시간을 거스른 자' },
+  { name: '별의 종착지', rec: 35, key: 'star', desc: '세계의 가장 먼 끝. 모든 별이 죽어 가는 자리에서 마지막 별이 당신의 이름을 부른다.', stages: ['starwisp', 'voidwhale', 'constellation', 'starwisp*'], boss: 'omega', title: '별의 계약자' },
 ];
 const ABYSS = { name: '심연의 탑', key: 'abyss' };
 const ABYSS_I = REGIONS.length;
@@ -877,7 +902,7 @@ const ABYSS_I = REGIONS.length;
 /* ───────── 장비와 각인 ───────── */
 const RARITY = [{ name: '일반', m: 1 }, { name: '희귀', m: 1.18 }, { name: '영웅', m: 1.42 }, { name: '전설', m: 1.75 }, { name: '신화', m: 3.2 }, { name: '태초', m: 5.2 }];
 const SLOTS = { weapon: '무기', helm: '투구', armor: '방어구', boots: '신발', charm: '장신구' };
-const TIERNAME = ['낡은', '강철', '서약의', '성흔의', '흑월의', '심연의', '태초의', '종말의'];
+const TIERNAME = ['낡은', '강철', '서약의', '성흔의', '흑월의', '심연의', '태초의', '종말의', '창세의', '무한의', '영겁의', '천외의'];
 const SUFFIX = [[''], [' · 늑대', ' · 새벽', ' · 파수'], [' · 월광', ' · 폭풍', ' · 순교자'], [' 「종언」', ' 「별무덤」', ' 「불멸」'], [' 「LUCKY」', ' 「일월」', ' 「천상」'], [' 「창세」', ' 「오메가」', ' 「영원」']];
 
 const RELICS = {
@@ -908,10 +933,10 @@ const itemStat = (it, k) => { const v = (it.stats[k] || 0) * (1 + .12 * it.plus)
 const RANK_BONUS = { S: 2, SS: 4, SSS: 6, EX: 9, GM: 50 };
 // 저장 데이터의 각성 판정 (관리자가 등급을 덮어쓸 수 있다)
 function destinyOf(s) { const d = destiny(s.name); return s.rankOverride ? { ...d, rank: s.rankOverride, bonus: RANK_BONUS[s.rankOverride] } : d; }
-const BAG_MAX = 40;
+const BAG_MAX = 100;
 const AFFIX = { vamp: { n: '흡혈', b: 1.6 }, ult: { n: '각성 충전', b: 4 }, evade: { n: '회피', b: 1.4 }, gold: { n: '골드 획득', b: 4 } };
 function makeItem(slot, tier, rarity, cls) {
-  const m = RARITY[rarity].m, t = clamp(tier, 1, 8) - 1, j = () => m * rand(.92, 1.08), T = a => a[t];
+  const m = RARITY[rarity].m, t = clamp(tier, 1, 12) - 1, j = () => m * rand(.92, 1.08), T = a => t < 8 ? a[t] : a[7] * Math.pow(a[7] / a[6], t - 7);
   const stats = {};
   let base;
   if (slot === 'weapon') { stats.atk = Math.round(T([5, 12, 22, 34, 48, 66, 88, 115]) * j()); if (rarity > 1) stats.crit = rarity * 2; base = pick(CLASSES[cls].weapon); }
@@ -929,7 +954,7 @@ function makeItem(slot, tier, rarity, cls) {
 }
 const STATNAME = { atk: '공격', def: '방어', hp: 'HP', mp: 'MP', crit: '치명', evade: '회피' };
 const statText = it => Object.keys(it.stats).map(k => `${STATNAME[k]} +${itemStat(it, k)}${['crit', 'evade'].includes(k) ? '%' : ''}`).join(' · ') + (it.fx ? ` · ${AFFIX[it.fx.k].n} +${it.fx.v}%` : '');
-const sellPrice = it => Math.round([18, 45, 100, 180, 290, 420, 600, 850][it.tier - 1] * RARITY[it.rarity].m * (1 + it.plus * .35));
+const sellPrice = it => Math.round((it.tier <= 8 ? [18, 45, 100, 180, 290, 420, 600, 850][it.tier - 1] : 850 * Math.pow(1.4, it.tier - 8)) * RARITY[it.rarity].m * (1 + it.plus * .35));
 const itemName = it => `${esc(it.name)}${it.plus ? ` +${it.plus}` : ''}`;
 
 function playerStats(s = S) {
@@ -960,6 +985,7 @@ function normalizeSave(d) {
   d.equip = d.equip || {}; Object.keys(SLOTS).forEach(k => { if (!(k in d.equip)) d.equip[k] = null; });
   d.ach = d.ach || []; d.daily = d.daily || ''; d.streak = d.streak || 0; d.rerolls = d.rerolls || 0;
   d.progress = d.progress || []; while (d.progress.length < REGIONS.length) d.progress.push(0);
+  if (!Number.isFinite(d.gold)) d.gold = 20000; // NaN 오류 복구 보상
   d.bag = d.bag || []; d.relics = d.relics || []; d.titles = d.titles || []; d.pot = d.pot || { hp: 3, mp: 2 };
   return d;
 }
@@ -972,6 +998,7 @@ const ACH = [
   { id: 'boss1', name: '가시를 꺾다', desc: '잿빛 숲 정복', reward: 800, ok: s => s.progress[0] >= 5 },
   { id: 'boss2', name: '침묵을 깨다', desc: '수몰 성당 정복', reward: 1500, ok: s => s.progress[1] >= 5 },
   { id: 'boss3', name: '용의 숨결', desc: '서리 첨탑 정복', reward: 3000, ok: s => s.progress[2] >= 5 },
+  { id: 'ending2', name: '별의 계약자', desc: '제2장 엔딩 달성', reward: 15000, ok: s => s.ended2 },
   { id: 'ending', name: '흑월의 주인', desc: '엔딩 달성', reward: 8000, ok: s => s.ended },
   { id: 'lv10', name: '견습 계약자', desc: '레벨 10 달성', reward: 1000, ok: s => s.lv >= 10 },
   { id: 'lv30', name: '숙련 계약자', desc: '레벨 30 달성', reward: 6000, ok: s => s.lv >= 30 },
@@ -1248,6 +1275,10 @@ const Art = (() => {
     swamp:     { sky: ['#020a08', '#0d2a1f', '#3a6b2e'], moon: '#c8ff6a', far: '#0a2018', near: '#030e09', ground: ['#12301f', '#010604'], p: '#b6ff6a', pk: 'bubble' },
     sky:       { sky: ['#0a0f2e', '#2b3f8a', '#e6b86a'], moon: '#fff1b8', far: '#3a4c96', near: '#161f50', ground: ['#5a6aa8', '#0e1330'], p: '#fff4c8', pk: 'snow' },
     rift:      { sky: ['#06020f', '#2a0a4a', '#d4308f'], moon: '#ff7ae0', far: '#1a0838', near: '#0a0220', ground: ['#240a46', '#040010'], p: '#ff8ae8', pk: 'mote' },
+    ocean:     { sky: ['#0a0210', '#3a0a2a', '#a02848'], moon: '#ff8aa8', far: '#2a0a22', near: '#12040f', ground: ['#3a0f2a', '#06010a'], p: '#ff9ab8', pk: 'bubble' },
+    magma:     { sky: ['#0a0200', '#4a0f00', '#ff5a10'], moon: '#ffd060', far: '#3a0c04', near: '#140402', ground: ['#4a1204', '#0a0201'], p: '#ffb040', pk: 'ember' },
+    clock:     { sky: ['#0a0a14', '#2a2a3a', '#8a7a5a'], moon: '#ffe9a8', far: '#2a2838', near: '#0e0d16', ground: ['#2a2630', '#050408'], p: '#ffe0a0', pk: 'mote' },
+    star:      { sky: ['#000004', '#0a0a3a', '#5a2a9a'], moon: '#aaf0ff', far: '#14103a', near: '#06041a', ground: ['#10104a', '#010108'], p: '#bfe8ff', pk: 'mote' },
     title:     { sky: ['#030208', '#120a2a', '#35175a'], moon: '#d8c4ff', far: '#130b25', near: '#07040f', ground: ['#120a20', '#030207'], p: '#c9a8ff', pk: 'mote' },
   };
 
@@ -1291,6 +1322,22 @@ const Art = (() => {
     } else if (key === 'sky') {
       for (let i = 0; i < 9; i++) { const x = r() * w, y = gy * (.35 + r() * .5), s2 = (30 + r() * 70) * unit; poly(g, [[x - s2, y], [x + s2, y], [x + s2 * .5, y + s2 * .35], [x, y + s2 * .9], [x - s2 * .5, y + s2 * .3]], T.far); }
       for (const x of [w * .08, w * .2, w * .8, w * .92]) { g.fillStyle = T.near; g.fillRect(x - 16 * unit, gy - (200 + r() * 160) * unit, 32 * unit, 420 * unit); g.fillStyle = T.far; g.fillRect(x - 24 * unit, gy - 210 * unit, 48 * unit, 10 * unit); }
+    } else if (key === 'ocean') {
+      for (let i = 0; i < 5; i++) { const x = w * (.12 + i * .19) + r() * 30, ht = (120 + r() * 120) * unit, tl = (r() - .5) * .3; g.save(); g.translate(x, gy + 6); g.rotate(tl); g.fillStyle = i % 2 ? T.near : T.far; g.fillRect(-3 * unit, -ht, 6 * unit, ht); g.fillRect(-28 * unit, -ht * .78, 56 * unit, 4 * unit); g.fillRect(-20 * unit, -ht * .45, 40 * unit, 3 * unit); poly(g, [[3 * unit, -ht * .75], [30 * unit, -ht * .5], [3 * unit, -ht * .3]], 'rgba(120,20,50,.55)'); g.restore(); }
+      for (let i = 0; i < 3; i++) { g.fillStyle = T.near; g.beginPath(); g.moveTo(0, gy + 4); for (let x = 0; x <= w; x += 14) g.lineTo(x, gy - 4 - i * 3 + Math.sin(x * .05 + i * 2 + r()) * 5 * unit); g.lineTo(w, gy + 8); g.fill(); }
+    } else if (key === 'magma') {
+      for (const [x, s2] of [[.3, 1], [.7, .8], [.12, .55], [.88, .6]]) { poly(g, [[w * x - 150 * s2 * unit, gy], [w * x - 26 * s2 * unit, gy - 210 * s2 * unit], [w * x + 26 * s2 * unit, gy - 210 * s2 * unit], [w * x + 150 * s2 * unit, gy]], T.far); g.fillStyle = T.moon; g.globalAlpha = .55; g.fillRect(w * x - 24 * s2 * unit, gy - 212 * s2 * unit, 48 * s2 * unit, 5 * unit); g.globalAlpha = 1; }
+      g.fillStyle = T.sky[2]; g.globalAlpha = .5; for (let i = 0; i < 6; i++) { const x = r() * w; g.fillRect(x, gy - 2, 30 + r() * 60, 4); } g.globalAlpha = 1;
+      ridge(gy - 2, h * .05, T.near, 14);
+    } else if (key === 'clock') {
+      const gear = (cx, cy, rad, c) => { g.fillStyle = c; g.beginPath(); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.283, rr = i % 2 ? rad * .86 : rad; g.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); } g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(cx, cy, rad * .42, 0, 6.283); g.fill(); g.globalCompositeOperation = 'source-over'; };
+      gear(w * .22, gy * .5, 130 * unit, T.far); gear(w * .78, gy * .42, 170 * unit, T.far); gear(w * .5, gy * .62, 90 * unit, T.near);
+      g.fillStyle = T.near; for (const x of [w * .06, w * .94]) { g.fillRect(x - 22 * unit, gy - 280 * unit, 44 * unit, 290 * unit); poly(g, [[x - 30 * unit, gy - 280 * unit], [x, gy - 330 * unit], [x + 30 * unit, gy - 280 * unit]], T.near); }
+      g.fillStyle = T.moon; g.globalAlpha = .6; g.beginPath(); g.arc(w * .06, gy - 235 * unit, 12 * unit, 0, 6.283); g.arc(w * .94, gy - 235 * unit, 12 * unit, 0, 6.283); g.fill(); g.globalAlpha = 1;
+    } else if (key === 'star') {
+      g.strokeStyle = T.moon; g.globalAlpha = .35; g.lineWidth = 2 * unit; for (let i = 0; i < 3; i++) { g.beginPath(); g.ellipse(w * .5, gy * .45, (220 + i * 90) * unit, (46 + i * 18) * unit, -.25, 0, 6.283); g.stroke(); } g.globalAlpha = 1;
+      for (let i = 0; i < 10; i++) { const x = r() * w, y = gy * (.25 + r() * .6), s2 = (14 + r() * 40) * unit; poly(g, [[x - s2, y], [x, y - s2 * .4], [x + s2, y], [x + s2 * .4, y + s2 * .9], [x - s2 * .3, y + s2 * .7]], i % 2 ? T.near : T.far); }
+      for (let i = 0; i < 40; i++) { g.fillStyle = T.moon; g.globalAlpha = .3 + r() * .6; const x = r() * w, y = r() * gy; g.fillRect(x, y, 2, 2); } g.globalAlpha = 1;
     } else if (key === 'throne' || key === 'abyss' || key === 'rift') {
       for (let i = -4; i <= 4; i++) { if (!i) continue; const x = w / 2 + i * Math.max(70, w / 10), ht = (140 + Math.abs(i) * 52) * unit; poly(g, [[x - 20 * unit, gy], [x - 13 * unit, gy - ht], [x, gy - ht - 40 * unit], [x + 13 * unit, gy - ht], [x + 20 * unit, gy]], Math.abs(i) > 2 ? T.near : T.far); g.fillStyle = T.moon; g.globalAlpha = .55; g.fillRect(x - 2, gy - ht + 16, 3, 26 * unit); g.globalAlpha = 1; }
       for (let i = 0; i < 12; i++) { const x = r() * w, y = r() * gy * .65, s = (5 + r() * 20) * unit; poly(g, [[x - s, y], [x, y - s * .5], [x + s * .7, y + s * .2], [x, y + s * 1.2]], T.far); }
@@ -1565,7 +1612,7 @@ const ENEMY_STATE = { bleed: ['출혈', '#ff6b7f'], burn: ['화상', '#ff9d42'],
 const SELF_STATE = { burn: ['화상', '#ff9d42'], poison: ['중독', '#7dff8a'], weak: ['쇠약', '#c9a0ff'] };
 
 // 지역별 난이도 보정 [HP, 공격력]
-const TUNE = [[1.25, 1.2], [1.6, 1.6], [1.8, 1.85], [2.05, 2.05], [2.8, 2.9], [3.7, 3.9], [4.8, 5.1], [6.2, 6.6]];
+const TUNE = [[1.25, 1.2], [1.6, 1.6], [1.8, 1.85], [2.05, 2.05], [2.8, 2.9], [3.7, 3.9], [4.8, 5.1], [6.2, 6.6], [7.8, 8.3], [9.6, 10.2], [11.8, 12.4], [14.5, 15.2]];
 function buildEnemy(region, stage, floor = 0) {
   let id, elite = false;
   if (floor) {
@@ -1948,7 +1995,7 @@ class Battle {
     const drops = [];
     const tier = this.floor ? (this.floor >= 25 ? 8 : this.floor >= 15 ? 7 : this.floor >= 8 ? 6 : 5) : this.region + 1;
     const roll = () => { const r = Math.random() * 100; return r < 52 ? 0 : r < 85 ? 1 : r < 97 ? 2 : 3; };
-    if (e.boss) { const myth = this.floor >= 10 && Math.random() < (this.floor >= 20 ? .2 : .1), prim = this.floor >= 25 && Math.random() < .03; drops.push(makeItem(pick(Object.keys(SLOTS)), Math.min(8, tier + (firstBoss ? 1 : 0)), prim ? 5 : myth ? 4 : Math.random() < (firstBoss ? .35 : .18) ? 3 : 2, S.cls)); }
+    if (e.boss) { const myth = this.floor >= 10 && Math.random() < (this.floor >= 20 ? .2 : .1), prim = this.floor >= 25 && Math.random() < .03; drops.push(makeItem(pick(Object.keys(SLOTS)), Math.min(12, tier + (firstBoss ? 1 : 0)), prim ? 5 : myth ? 4 : Math.random() < (firstBoss ? .35 : .18) ? 3 : 2, S.cls)); }
     else if (Math.random() < (e.elite ? .85 : .38)) drops.push(makeItem(pick(Object.keys(SLOTS)), tier, e.elite ? Math.max(1, roll()) : roll(), S.cls));
     let overflow = 0;
     drops.forEach(d => { if (S.bag.length < BAG_MAX) S.bag.push(d); else { overflow += sellPrice(d); } });
@@ -1959,8 +2006,9 @@ class Battle {
     persist(); setTimeout(() => checkAch(), 1400);
     Sound.music(null); Sound.sfx('win');
     if (ups) setTimeout(() => Sound.sfx('level'), 700);
-    const final = firstBoss && this.region === 3;
-    if (final) { S.ended = true; persist(); } // 결말 화면 전에 닫아도 심연의 탑은 열린다
+    const final = firstBoss && !this.floor && (this.region === 7 || this.region === 11), endCh = this.region === 11 ? 2 : 1;
+    if (firstBoss && this.region === 3 && !S.ended && this.region < 7) setTimeout(() => toast('흑월왕은 쓰러졌지만… 세계의 균열은 아직 닫히지 않았다. 새로운 지역이 열렸다'), 900);
+    if (final) { S.ended = true; if (endCh === 2) S.ended2 = true; persist(); } // 결말 화면 전에 닫아도 심연의 탑은 열린다
     const hasNext = this.floor || (this.stage < 4);
     const auto = settings.auto;
     const m = openModal(`<div class="victory-head"><div class="bigtitle win">승리</div><div class="grade g${grade}"><small>전투 평가</small><b>${grade}</b></div></div>
@@ -1975,7 +2023,7 @@ class Battle {
     $('#dist', m)?.addEventListener('click', ev => { autoDistribute(); ev.target.remove(); toast('직업에 맞게 능력치를 분배했어요'); });
     const go = fn => () => { clearTimeout(timer); this.leave(); fn(); };
     $('#home', m).onclick = go(() => showHub(this.floor ? ABYSS_I : Math.min(ABYSS_I - 1, this.region + (firstBoss ? 1 : 0))));
-    $('#ending', m)?.addEventListener('click', go(showEnding));
+    $('#ending', m)?.addEventListener('click', go(() => showEnding(false, endCh)));
     $('#next', m)?.addEventListener('click', go(() => { if (S.pendingRelic) showHub(this.region); else if (this.floor) startBattle(4, 0, this.floor + 1); else startBattle(this.region, this.stage + 1); }));
     // 자동 전투 중이면 일반 전투는 이어서 진행
     let timer = 0;
@@ -2154,7 +2202,7 @@ function showHub(sel) {
       <button class="btn small" id="n-daily">일일 보상${dailyInfo().claimed ? '' : '<span class="badge">!</span>'}</button>
       <button class="btn small ghost" id="n-title">타이틀</button>
     </div>
-    <div class="regions">${REGIONS.map((r, i) => `<button class="region panel" data-r="${i}" aria-pressed="${i === sel}" ${unlocked(i) ? '' : 'disabled'}><canvas></canvas><div><h3>${unlocked(i) ? r.name : '???'}</h3><small>${!unlocked(i) ? '이전 지역을 정복하세요' : S.progress[i] >= 5 ? '정복 완료' : `권장 Lv.${r.rec} · ${S.progress[i]}/5`}</small></div></button>`).join('')}
+    <div class="regions">${REGIONS.map((r, i) => `${i === 0 || i === 8 ? `<div class="chapter-h" style="grid-column:1/-1"><b>${i ? 'CHAPTER II' : 'CHAPTER I'}</b> · ${i ? '별의 종언' : '흑월의 계약'}${i && !unlocked(8) ? ' <small class="muted">· 제1장을 끝내면 열립니다</small>' : ''}</div>` : ''}<button class="region panel" data-r="${i}" aria-pressed="${i === sel}" ${unlocked(i) ? '' : 'disabled'}><canvas></canvas><div><h3>${unlocked(i) ? r.name : '???'}</h3><small>${!unlocked(i) ? '이전 지역을 정복하세요' : S.progress[i] >= 5 ? '정복 완료' : `권장 Lv.${r.rec} · ${S.progress[i]}/5`}</small></div></button>`).join('')}
     ${S.ended ? `<button class="region panel" data-r="${ABYSS_I}" aria-pressed="${sel === ABYSS_I}" style="grid-column:1/-1"><canvas style="height:64px"></canvas><div><h3>${ABYSS.name}</h3><small>끝없는 도전 · 최고 기록 ${S.abyss}층</small></div></button>` : ''}</div>
     <div class="stagepanel panel" id="sp"></div>
     <div class="studio-foot">${CLOVER}<span><b>${STUDIO}</b> 제작 · VERSION ${VERSION}</span></div>
@@ -2205,6 +2253,7 @@ function relicModal(sel) {
 }
 
 /* ───────── 능력치 · 장비 ───────── */
+let bulkOpen = false; const bulkSel = new Set([0]);
 function statusModal(tab, sel) {
   const p = playerStats(), c = CLASSES[S.cls];
   let body = '';
@@ -2217,7 +2266,8 @@ function statusModal(tab, sel) {
     const row = (it, equipped) => `<div class="item"><div><div class="nm r${it.rarity}">[${RARITY[it.rarity].name}] ${itemName(it)}</div><div class="st">${SLOTS[it.slot]} · ${statText(it)}${equipped ? '' : compareText(it)}</div></div><div class="acts">${equipped ? '<span class="chip">착용 중</span>' : `<button class="btn small primary" data-eq="${it.id}">장착</button><button class="btn small ghost" data-sell="${it.id}">${sellPrice(it)} G</button>`}</div></div>`;
     const bag = [...S.bag].sort((a, b) => b.tier - a.tier || b.rarity - a.rarity);
     body = `<div class="list">${Object.keys(SLOTS).map(k => S.equip[k] ? row(S.equip[k], true) : `<div class="item muted">${SLOTS[k]} 비어 있음</div>`).join('')}</div>
-      <div style="display:flex;justify-content:space-between;align-items:center"><b>가방 ${S.bag.length}/${BAG_MAX}</b><button class="btn small ghost" id="junk" ${S.bag.some(i => i.rarity === 0) ? '' : 'disabled'}>일반 장비 모두 팔기</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center"><b>가방 ${S.bag.length}/${BAG_MAX}</b><button class="btn small ghost" id="bulk" ${S.bag.length ? '' : 'disabled'}>일괄 판매</button></div>
+      ${bulkOpen ? `<div class="panel" style="padding:10px;display:grid;gap:8px"><div class="muted" style="font-size:12px">판매할 등급을 고르세요 (장착 중인 장비는 제외)</div><div style="display:flex;gap:6px;flex-wrap:wrap">${RARITY.map((r, k) => `<button class="chip" data-bk="${k}" aria-pressed="${bulkSel.has(k)}" style="${bulkSel.has(k) ? 'border-color:var(--gold);color:var(--gold)' : ''}">${r.name} ${S.bag.filter(i => i.rarity === k).length}</button>`).join('')}</div>${(() => { const t = S.bag.filter(i => bulkSel.has(i.rarity)); return `<button class="btn small gold" id="bulk-go" ${t.length ? '' : 'disabled'}>${t.length}개 판매 · +${fmt(t.reduce((a, i) => a + sellPrice(i), 0))} G${[...bulkSel].some(k => k >= 2) ? ' (영웅 이상 포함!)' : ''}</button>`; })()}</div>` : ''}
       <div class="list">${bag.length ? bag.map(i => row(i, false)).join('') : '<p class="muted">전투에서 얻거나 상점에서 산 장비가 여기에 담깁니다.</p>'}</div>`;
   } else if (tab === 'ach') {
     body = `<p class="muted" style="text-align:center">${S.ach.length} / ${ACH.length} 달성</p><div class="list">${ACH.map(a => { const done = S.ach.includes(a.id); return `<div class="item" style="${done ? '' : 'opacity:.55'}"><div><div class="nm" style="${done ? 'color:var(--gold)' : ''}">${done ? '★ ' : ''}${a.name}</div><div class="st">${a.desc}</div></div><span class="chip">${done ? '달성' : fmt(a.reward) + ' G'}</span></div>`; }).join('')}</div>`;
@@ -2244,7 +2294,14 @@ function statusModal(tab, sel) {
     if (it.rarity >= 2 && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = '정말 팔기?'; return; }
     S.gold += sellPrice(it); S.bag.splice(i, 1); persist(); Sound.sfx('coin'); re();
   });
-  $('#junk', m)?.addEventListener('click', () => { let g = 0; S.bag = S.bag.filter(i => i.rarity ? true : (g += sellPrice(i), false)); S.gold += g; persist(); Sound.sfx('coin'); toast(`${g} G를 받았어요`); re(); });
+  $('#bulk', m)?.addEventListener('click', () => { bulkOpen = !bulkOpen; re(); });
+  $$('[data-bk]', m).forEach(b => b.onclick = () => { const k = +b.dataset.bk; bulkSel.has(k) ? bulkSel.delete(k) : bulkSel.add(k); re(); });
+  $('#bulk-go', m)?.addEventListener('click', ev => {
+    const b = ev.currentTarget;
+    if ([...bulkSel].some(k => k >= 2) && !b.dataset.sure) { b.dataset.sure = 1; b.textContent = '정말 판매할까요? 한 번 더 누르세요'; return; }
+    let g = 0, n = 0; S.bag = S.bag.filter(i => bulkSel.has(i.rarity) ? (g += sellPrice(i), n++, false) : true);
+    S.gold += g; persist(); Sound.sfx('coin'); toast(`${n}개를 팔아 ${fmt(g)} G를 받았어요`); re();
+  });
   $$('[data-title]', m).forEach(b => b.onclick = () => { S.title = b.dataset.title; persist(); Sound.sfx('click'); re(); });
 }
 
@@ -2255,11 +2312,11 @@ function gainXp(n) { S.xp += n; let ups = 0; while (S.xp >= xpNeed(S.lv) && S.lv
 function rollShop(tier, lucky) {
   return Object.keys(SLOTS).map(k => { const r = Math.random(); return makeItem(k, tier, lucky ? (r < .04 ? 4 : r < .14 ? 3 : r < .45 ? 2 : 1) : 1, S.cls); });
 }
-const shopTier = () => Math.min(8, 1 + S.progress.filter(p => p >= 5).length);
+const shopTier = () => Math.min(12, 1 + S.progress.filter(p => p >= 5).length);
 function shopModal(sel) {
   const tier = shopTier(), n = Object.keys(SLOTS).length;
   if (!S.shop || S.shop.tier !== tier || S.shop.items.length !== n) { S.shop = { tier, items: rollShop(tier, false) }; persist(); }
-  const price = it => Math.round([110, 260, 560, 1050, 1800][tier - 1] * (it.slot === 'charm' ? .85 : 1) * [1, 1, 1.9, 3.6, 6, 10][it.rarity]);
+  const price = it => Math.round((tier <= 5 ? [110, 260, 560, 1050, 1800][tier - 1] : 1800 * Math.pow(1.7, tier - 5)) * (it.slot === 'charm' ? .85 : 1) * [1, 1, 1.9, 3.6, 6, 10][it.rarity]);
   const potPrice = 25 + tier * 15, orbPrice = Math.round(800 + S.lv * 260), orbXp = Math.round(xpNeed(S.lv) * .5);
   const scroll = $('#modal')?.scrollTop || 0;
   const m = openModal(`<i id="shopx" hidden></i><h2>달그림자 상점</h2><p style="text-align:center;color:var(--gold)" class="num">${fmt(S.gold)} G</p>
@@ -2313,20 +2370,24 @@ function dailyModal(sel) {
 /* ───────── 대장간 ───────── */
 const RATE = [100, 95, 88, 78, 66, 55, 45, 36, 28, 22, 18, 14, 10, 7, 5];
 const FORGE_MAX = 15;
+// 실패가 쌓일수록 다음 성공 확률이 오른다 (실패 1회당 +2%p, 최대 +20%p · 성공하면 초기화)
+// 무기·갑옷은 기본 확률이 1.5배 (최대 100%)
+const rateOf = it => { const b = RATE[it.plus]; return it.slot === 'weapon' || it.slot === 'armor' ? Math.min(100, Math.round(b * 1.5)) : b; };
+const pityOf = it => Math.min(20, (it.pity || 0) * 2);
 const forgeCost = it => Math.round((20 + it.tier * 22) * (1 + it.plus * .6) * (1 + it.rarity * .15));
 function forgeModal(sel, slot = 'weapon', result = null) {
   const it = S.equip[slot], max = it && it.plus >= FORGE_MAX, cost = it && !max ? forgeCost(it) : 0;
   const m = openModal(`<h2>흑철 대장간</h2><p style="text-align:center;color:var(--gold)" class="num">${fmt(S.gold)} G</p>
     <div class="tabs">${Object.entries(SLOTS).map(([k, n]) => `<button data-slot="${k}" aria-pressed="${k === slot}">${n}</button>`).join('')}</div>
     ${it ? `<div class="forge-stage panel ${result === null ? '' : result ? 'ok' : 'ng'}" id="fs"><div><div class="r${it.rarity}">${itemName(it)}</div><div class="muted" style="font-size:13px;font-family:var(--f-body);font-weight:400">${statText(it)}</div>${result === null ? '' : `<div class="${result ? 'up' : 'down'}">${result ? '강화 성공!' : '강화 실패… 장비는 그대로입니다'}</div>`}</div></div>
-    ${max ? '<p style="text-align:center;color:var(--gold)">최대 강화에 도달했습니다.</p>' : `<dl class="kv"><dt>다음 단계</dt><dd>+${it.plus + 1} (능력치 +12%)</dd><dt>성공 확률</dt><dd>${RATE[it.plus]}%</dd><dt>비용</dt><dd style="color:var(--gold)">${fmt(cost)} G</dd></dl><button class="btn primary" id="hammer" ${S.gold < cost ? 'disabled' : ''}>${S.gold < cost ? '골드가 부족해요' : '강화한다'}</button>`}` : '<p class="muted">이 부위에 착용한 장비가 없습니다.</p>'}
+    ${max ? '<p style="text-align:center;color:var(--gold)">최대 강화에 도달했습니다.</p>' : `<dl class="kv"><dt>다음 단계</dt><dd>+${it.plus + 1} (능력치 +12%)</dd><dt>성공 확률</dt><dd>${rateOf(it)}%${['weapon','armor'].includes(it.slot) ? ' <small class="muted">(무기·갑옷 ×1.5)</small>' : ''}${pityOf(it) ? ` <b style="color:var(--gold)">+${pityOf(it)}%</b> <small class="muted">(보정 · 실패 ${it.pity}회)</small>` : ''}</dd><dt>비용</dt><dd style="color:var(--gold)">${fmt(cost)} G</dd></dl><button class="btn primary" id="hammer" ${S.gold < cost ? 'disabled' : ''}>${S.gold < cost ? '골드가 부족해요' : '강화한다'}</button>`}` : '<p class="muted">이 부위에 착용한 장비가 없습니다.</p>'}
     <button class="btn ghost" id="close">닫기</button>`);
   $$('[data-slot]', m).forEach(b => b.onclick = () => forgeModal(sel, b.dataset.slot));
   $('#close', m).onclick = () => showHub(sel);
   $('#hammer', m)?.addEventListener('click', async ev => {
     if (S.gold < cost) return;
-    const ok = Math.random() * 100 < RATE[it.plus];
-    S.gold -= cost; if (ok) it.plus++; persist();
+    const ok = Math.random() * 100 < Math.min(100, rateOf(it) + pityOf(it));
+    S.gold -= cost; if (ok) { it.plus++; it.pity = 0; } else it.pity = (it.pity || 0) + 1; persist();
     $$('button', m).forEach(b => b.disabled = true); ev.target.textContent = '두드리는 중…';
     for (let i = 0; i < 3; i++) { Sound.sfx('anvil'); const f = $('#fs', m); const [x, y] = FX.center(f); FX.burst(x + rand(-60, 60), y, '#ffb347', 22, 300); if (!reduced) f.animate([{ transform: 'scale(.95)' }, { transform: 'none' }], 160); await sleep(330); }
     if (!m.isConnected) return;
@@ -2336,19 +2397,20 @@ function forgeModal(sel, slot = 'weapon', result = null) {
 }
 
 /* ───────── 결말 ───────── */
-function showEnding(preview = false) {
-  if (!preview) { S.ended = true; persist(); } Sound.music('title'); Sound.sfx('awaken');
-  const lines = ['검은 달에 금이 갔다.', '백 일 만에 처음으로, 새벽빛이 왕국에 닿았다.', '지워졌던 이름들이 하나씩 돌아왔다.', '그리고 사람들은 그 맨 앞에 한 이름을 새겼다.'];
+function showEnding(preview = false, ch = 1) {
+  if (!preview) { S.ended = true; if (ch === 2) S.ended2 = true; persist(); } Sound.music('title'); Sound.sfx('awaken');
+  const lines = ['왕이 쓰러지고, 모래와 독안개와 하늘을 지나, 마지막 균열까지 닫혔다.', '검은 달에 금이 갔다.', '백 일 만에 처음으로, 새벽빛이 왕국에 닿았다.', '지워졌던 이름들이 하나씩 돌아왔다.', '그리고 사람들은 그 맨 앞에 한 이름을 새겼다.'];
+  if (ch === 2) lines.splice(0, lines.length, '핏빛 바다가 갈라지고, 용암의 강이 식고, 멈춘 시계가 다시 한 번 움직였다.', '마지막 별이 떨어졌다.', '하늘 끝까지 번진 검은 달의 그림자가 천천히 걷혔다.', '죽어 가던 별들이 하나씩 다시 빛을 냈다.', '그리고 밤하늘은 한 이름으로 가득 찼다.');
   const el = scene('ending', `<div class="inner" style="gap:18px;max-width:640px;text-align:center">
-    <div class="eyebrow">The Last Chapter</div>
+    <div class="eyebrow">${ch === 2 ? 'Chapter II · The Final Star' : 'Chapter I · The Last Night'}</div>
     ${lines.map((l, i) => `<p style="font-family:var(--f-title);font-size:clamp(16px,4.4vw,21px);animation:rise 1s ${i * 1.1}s both">${l}</p>`).join('')}
-    <div style="animation:rise 1.2s 4.8s both"><div style="color:var(--gold);font-family:var(--f-title);letter-spacing:.2em">「 흑월의 주인 」</div><div class="idname" style="font-size:min(84px,12vw,${Math.floor(86 / Math.max(4, [...S.name].length))}vw);white-space:nowrap">${esc(S.name)}</div></div>
-    <dl class="kv panel" style="padding:14px 18px;width:min(360px,100%);text-align:left;animation:rise 1s 5.6s both"><dt>직업</dt><dd>${CLASSES[S.cls].name}</dd><dt>레벨</dt><dd>${S.lv}</dd><dt>처치한 적</dt><dd>${S.kills}</dd><dt>쓰러진 횟수</dt><dd>${S.deaths}</dd></dl>
-    <button class="btn primary" id="done" style="animation:rise 1s 6s both">${S.ended ? '심연의 탑이 열렸다' : '돌아간다'}</button>
-    <div class="studio-foot" style="animation:rise 1s 6.4s both">${CLOVER}<span><b>${STUDIO}</b> 제작 · VERSION ${VERSION}</span></div></div>`, bgDim('title'));
+    <div style="animation:rise 1.2s 5.9s both"><div style="color:var(--gold);font-family:var(--f-title);letter-spacing:.2em">「 ${ch === 2 ? '별의 계약자' : '흑월의 주인'} 」</div><div class="idname" style="font-size:min(84px,12vw,${Math.floor(86 / Math.max(4, [...S.name].length))}vw);white-space:nowrap">${esc(S.name)}</div></div>
+    <dl class="kv panel" style="padding:14px 18px;width:min(360px,100%);text-align:left;animation:rise 1s 6.7s both"><dt>직업</dt><dd>${CLASSES[S.cls].name}</dd><dt>레벨</dt><dd>${S.lv}</dd><dt>처치한 적</dt><dd>${S.kills}</dd><dt>쓰러진 횟수</dt><dd>${S.deaths}</dd></dl>
+    <button class="btn primary" id="done" style="animation:rise 1s 7.1s both">${ch === 2 ? '심연으로 돌아간다' : '제2장이 열렸다'}</button>
+    <div class="studio-foot" style="animation:rise 1s 7.5s both">${CLOVER}<span><b>${STUDIO}</b> 제작 · VERSION ${VERSION}</span></div></div>`, bgDim('title'));
   const my = App.token;
   setTimeout(() => { if (my !== App.token) return; FX.flash('#fff', .5); for (let i = 0; i < 5; i++) setTimeout(() => my === App.token && FX.burst(rand(0, FX.w), rand(0, FX.h * .6), pick(['#ffcf5a', aura(), '#fff']), 60, 380), i * 280); Sound.sfx('win'); }, 4900);
-  $('#done', el).onclick = () => showHub(S.ended ? ABYSS_I : undefined);
+  $('#done', el).onclick = () => showHub(ch === 2 ? ABYSS_I : 8);
 }
 /* ───────── 진짜 3D 모드 (WebGL2 · 라이브러리 없이 직접 구현) ─────────
    캐릭터·적·배경이 전부 실제 3D 메쉬이고, 카메라가 움직이며 원근·조명·안개가 적용된다.
@@ -2500,6 +2562,20 @@ void main(){
         for (let k = 0; k < 8; k++) { const x = (r() - .5) * 60, z = -12 - r() * 20, y = 2 + r() * 8; P('cone', [x, y - 1.5, z], [5 + r() * 4, 4, 5 + r() * 4], far, 0, [0, 0, PI]); P('cyl', [x, y + .3, z], [5.4, .8, 5.4], hex('#5a6aa8', .1)); }
         for (const x of [-10, -7.5, 7.5, 10]) { P('cyl', [x, 5, -2], [1, 10, 1], near); P('cube', [x, 10.2, -2], [1.7, .5, 1.7], near); }
         for (let k = 0; k < 10; k++) P('sph', [(r() - .5) * 60, -1, -4 - r() * 24], [8 + r() * 8, 1.6, 6 + r() * 5], hex('#c8d4f0', -.1), .1);
+      } else if (key === 'ocean') {
+        for (let k = 0; k < 7; k++) { const x = (k % 2 ? 1 : -1) * (6 + r() * 14), z = -4 - r() * 26, h = 6 + r() * 7, tl = (r() - .5) * .4; P('cyl', [x, h / 2, z], [.28, h, .28], z > -8 ? near : far, 0, [0, 0, tl]); P('cube', [x, h * .8, z], [4, .22, .22], z > -8 ? near : far, 0, [0, 0, tl]); P('cube', [x + 1.2, h * .6, z], [2.2, h * .35, .08], hex('#8a2040', -.1), .25, [0, 0, tl]); }
+        for (let k = 0; k < 12; k++) P('sph', [(r() - .5) * 70, -.3, -6 - r() * 28], [6 + r() * 8, .8, 4 + r() * 5], k % 2 ? near : far);
+      } else if (key === 'magma') {
+        for (const [x, z, s2] of [[-14, -30, 1.3], [16, -26, 1], [0, -40, 1.8], [-26, -20, .8], [28, -18, .7]]) { P('cone4', [x, 6 * s2, z], [18 * s2, 12 * s2, 18 * s2], far, 0, [0, .78, 0]); P('cube', [x, 12 * s2, z], [5 * s2, .5, 5 * s2], hex('#ff8a30'), .95); }
+        for (let k = 0; k < 16; k++) P('sph', [(r() - .5) * 60, .05, -3 - r() * 24], [1.5 + r() * 3, .15, 1 + r() * 2], hex('#ff6a1a'), .9);
+        for (const [x, z] of sides().slice(0, 8)) P('cone4', [x, 1.5 + r() * 2, z], [1.4, 3 + r() * 3, 1.4], near, 0, [0, .78, 0]);
+      } else if (key === 'clock') {
+        for (const [x, y, z, rad] of [[-12, 9, -22, 7], [14, 11, -26, 9], [0, 14, -34, 11], [-22, 6, -16, 4.5]]) { P('cyl', [x, y, z], [rad, .9, rad], far, 0, [1.5708, 0, 0]); P('cyl', [x, y, z + .5], [rad * .35, 1.1, rad * .35], hex('#ffe08a', -.2), .5, [1.5708, 0, 0]); }
+        for (const x of [-9, 9]) { P('cube', [x, 6, -4], [2, 12, 2], near); P('cone4', [x, 13, -4], [2.6, 3, 2.6], near, 0, [0, .78, 0]); P('sph', [x, 10, -2.9], [1.1, 1.1, .2], hex('#ffe9a8'), .8); }
+      } else if (key === 'star') {
+        for (let k = 0; k < 14; k++) { const x = (r() - .5) * 60, y = 1 + r() * 12, z = -6 - r() * 28, s2 = 1 + r() * 3; P('cone4', [x, y, z], [s2, s2 * 1.6, s2], k % 2 ? near : far, .2, [r() * 3, r() * 3, r() * 3]); }
+        for (let k = 0; k < 3; k++) P('cyl', [0, 12, -34], [16 + k * 6, .12, 16 + k * 6], hex('#aaf0ff'), .8, [1.2 + k * .15, 0, .3]);
+        for (let k = 0; k < 8; k++) P('sph', [(r() - .5) * 60, .1, -4 - r() * 24], [3 + r() * 4, .4, 3 + r() * 3], hex('#6a6ae0'), .35);
       } else {
         for (const [x, z] of sides()) { const h = 6 + r() * 12; P('cone4', [x, h / 2, z], [1.6 + r(), h, 1.6 + r()], z > -8 ? near : far, 0, [0, .78, 0]); P('cube', [x, h * .45, z + (z > -8 ? .8 : 0)], [.12, h * .5, .12], acc, .9); }
         for (let k = 0; k < 14; k++) P('cone4', [(r() - .5) * 40, 5 + r() * 9, -8 - r() * 14], [.7 + r(), 1.4 + r() * 2, .7 + r()], far, .15, [r() * 3, r() * 3, r() * 3]);
@@ -3212,7 +3288,7 @@ function tabChar() {
 function tabItem() {
   return `<div class="asec"><h3>장비 생성</h3>
       <div class="afield"><label for="f-slot">부위</label><select id="f-slot">${opts(Object.entries(SLOTS), fv('f-slot', 'weapon'))}</select>
-        <label for="f-tier">단계</label><select id="f-tier">${opts([1, 2, 3, 4, 5, 6, 7, 8].map(i => [i, `${i}. ${TIERNAME[i - 1]}`]), fv('f-tier', 6))}</select></div>
+        <label for="f-tier">단계</label><select id="f-tier">${opts([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(i => [i, `${i}. ${TIERNAME[i - 1]}`]), fv('f-tier', 6))}</select></div>
       <div class="afield"><label for="f-rar">등급</label><select id="f-rar">${opts(RARITY.map((r, i) => [i, r.name]), fv('f-rar', 4))}</select>
         <label for="f-cnt">수량</label><input id="f-cnt" type="number" min="1" max="10" value="${fv('f-cnt', 1)}">${ab('mkitem', '생성', 'primary')}</div>
       <p class="hint" style="text-align:left">가방 ${S.bag.length}/${BAG_MAX} (관리자는 한도를 넘겨 지급할 수 있어요) · 영웅 이상은 특수 옵션이 붙을 수 있어요</p></div>
@@ -3307,7 +3383,7 @@ function adminAct(a, btn, o) {
     case 'clearbag': S.bag = []; Sound.sfx('click'); break;
     case 'setprog': S.progress[+fv('f-preg', 0)] = +fv('f-pval', 5); Sound.sfx('click'); break;
     case 'unlockall': S.progress = REGIONS.map(() => 5); Sound.sfx('level'); break;
-    case 'ended': S.progress = REGIONS.map(() => 5); S.ended = true; Sound.sfx('level'); break;
+    case 'ended': S.progress = REGIONS.map(() => 5); S.ended = true; S.ended2 = true; Sound.sfx('level'); break;
     case 'resetprog': S.progress = REGIONS.map(() => 0); S.ended = false; Sound.sfx('click'); break;
     case 'abyss': S.abyss = Math.max(0, Math.round(+fv('f-abyss', 0)) || 0); Sound.sfx('click'); break;
     case 'achall': S.ach = ACH.map(x => x.id); Sound.sfx('level'); break;
@@ -3383,5 +3459,3 @@ $('#gmbtn').onclick = () => { Sound.init(); openAdmin(); };
 showSplash();
 requestAnimationFrame(loop);
 </script>
-
-</body></html>
